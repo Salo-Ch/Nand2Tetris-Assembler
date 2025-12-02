@@ -2,6 +2,7 @@ package hack_assembler;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileWriter;
 import java.io.IOException;
 
 public class HackAssembler {
@@ -13,23 +14,37 @@ public class HackAssembler {
         table = new SymbolTable();
     }
 
-    public void Assemble() throws IOException {
-        while (parser.advance()) {
-            switch (parser.instructionType()) {
-                case InstType.A:
-                    
-                    break;
-                case InstType.C:
-                    break;
-                case InstType.L:
-                    break;
+    public void Assemble(File newFile) throws IOException {
+        newFile.createNewFile();
+        try (FileWriter writer = new FileWriter(newFile)) {
+            String instruction;
+            boolean firstLine = true;
+            while((instruction = translateInstruction()) != null) {
+                if (!firstLine)
+                    writer.write("\n");
+                writer.write(instruction);
+                firstLine = false;
             }
-            // if (parser.instructionType() != InstType.C) {
-            //     System.out.println(parser.getSymbol());
-            // } else {
-            //     System.out.println(parser.getDest() + " " + parser.getComp() + " " + parser.getJump());
-            //     System.out.println("111" + Code.dest(parser.getDest()) + Code.comp(parser.getComp()) + Code.jump(parser.getJump()));
-            // }
+        } catch (IOException e) {
+            System.out.println(e.toString());
         }
+    }
+
+    public String translateInstruction() throws IOException {
+        if (!parser.advance())
+            return null;
+        String binary = "";
+        switch (parser.instructionType()) {
+            case InstType.A:
+                int value = Integer.parseInt(parser.getSymbol());
+                binary = String.format("%16s", Integer.toBinaryString(value)).replace(' ', '0');
+                break;
+            case InstType.C:
+                binary = "111" + Code.comp(parser.getComp()) + Code.dest(parser.getDest()) + Code.jump(parser.getJump());
+                break;
+            case InstType.L:
+                break;
+        }
+        return binary;
     }
 }

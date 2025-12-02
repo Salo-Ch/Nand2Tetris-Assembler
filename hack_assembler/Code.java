@@ -87,7 +87,7 @@ public class Code {
                 bin += "110010";
                 break;
             case "D+A":
-                bin += "010011";
+                bin += "000010";
                 break;
             case "D-A":
                 bin += "010011";
