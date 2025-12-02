@@ -1,5 +1,6 @@
 import java.io.File;
 
+import hack_assembler.InstType;
 import hack_assembler.Parser;
 
 public class Main {
@@ -14,10 +15,13 @@ public class Main {
 
         try {
             Parser parser = new Parser(file);
-            parser.advance();
-            parser.advance();
-            parser.advance();
-            parser.advance();
+            while (parser.advance()) {
+                if (parser.instructionType() != InstType.C) {
+                    System.out.println(parser.getSymbol());
+                } else {
+                    System.out.println(parser.getDest() + " " + parser.getComp() + " " + parser.getJump());
+                }
+            }
         } catch (Exception e) {
             System.out.println(e.getMessage());
             return;
