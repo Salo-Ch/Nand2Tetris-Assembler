@@ -4,9 +4,9 @@ import java.util.Map;
 import java.util.HashMap;
 
 public class SymbolTable{
-    //Could've extended from HashMap, could've even used a HashMap and not done this class at all.
-    //This just wraps the HashMap so only the needed methods are exposed.
-    private HashMap<String, Integer> table;
+    private Map<String, Integer> table;
+
+    private int nextVarEntry = 16;
 
     public SymbolTable () {
         table = new HashMap<String, Integer>();
@@ -27,6 +27,10 @@ public class SymbolTable{
 
     public void addEntry(String symbol, int address) {
         table.put(symbol, address);
+    }
+    //In case of a new variable
+    public void addEntry(String symbol) {
+        table.put(symbol, nextVarEntry++);
     }
 
     public boolean contains(String symbol) {

@@ -7,6 +7,7 @@ import java.io.FileReader;
 import java.io.IOException;
 
 public class Parser {
+    private File file;
     private BufferedReader reader;
     
     private InstType type;
@@ -17,9 +18,26 @@ public class Parser {
     private String jump;
 
     public Parser (File file) throws FileNotFoundException {
+        this.file = file;
+    }
+    
+    /**
+     * Opens the file for editing
+     * @throws IOException
+    */
+   public void open() throws FileNotFoundException {
         FileReader fileReader = new FileReader(file);
         reader = new BufferedReader(fileReader);
     }
+
+    /**
+     * Closes the file
+     * @throws IOException
+     */
+    public void close() throws IOException {
+        reader.close();
+    }
+
     /**
      * Advances to the next instruction
      * @return Returns true if there is a new instruction and false if the end of the file was reached
