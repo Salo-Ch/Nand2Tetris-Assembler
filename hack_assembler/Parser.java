@@ -58,11 +58,15 @@ public class Parser {
                 int iSc = line.indexOf(";");
                 if (iEq != -1)
                     dest = line.substring(0, iEq);
+                else
+                    dest = "";
                 
                 if (iSc != -1)
                     jump = line.substring(iSc + 1, line.length());
-                else
+                else {
+                    jump = "";
                     iSc = line.length();
+                }
 
                 comp = line.substring(iEq + 1, iSc);
                 return true;

@@ -1,5 +1,6 @@
 import java.io.File;
 
+import hack_assembler.Code;
 import hack_assembler.InstType;
 import hack_assembler.Parser;
 
@@ -20,6 +21,7 @@ public class Main {
                     System.out.println(parser.getSymbol());
                 } else {
                     System.out.println(parser.getDest() + " " + parser.getComp() + " " + parser.getJump());
+                    System.out.println("111" + Code.dest(parser.getDest()) + Code.comp(parser.getComp()) + Code.jump(parser.getJump()));
                 }
             }
         } catch (Exception e) {
