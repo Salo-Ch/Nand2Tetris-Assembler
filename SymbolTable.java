@@ -1,5 +1,3 @@
-package hack_assembler;
-
 import java.util.Map;
 import java.util.HashMap;
 
