@@ -51,7 +51,7 @@ JAVAC=javac
 JAVACFLAGS=-encoding ISO-8859-1
 
 # The SRCS variable should include the filenames of all .java source files relevant for your project:
-SRCS=*.java hack_assembler/*.java
+SRCS=*.java
 # It is currently defined to be all .java files in the current directory.
 
 # The EXEC variable should include the name of the run file executable only.
