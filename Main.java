@@ -2,8 +2,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
-import hack_assembler.*;
-
 public class Main {
     public static void main(String[] args) throws IOException {
         HackAssembler assembler;

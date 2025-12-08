@@ -1,5 +1,3 @@
-package hack_assembler;
-
 public class Code {
     /**
      * Returns the binary form of an input dest text

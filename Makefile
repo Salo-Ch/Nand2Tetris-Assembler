@@ -96,7 +96,6 @@ tar:
 # This is for your convenience only and you don't have to support it.	
 clean:
 	rm -f *.class *~
-	rm -f ./hack_assembler/*.class *~
 
 removehack:
 	rm -f *.hack ./06/*.hack
